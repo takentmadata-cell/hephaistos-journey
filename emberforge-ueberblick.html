@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Feature-Übersicht für Spieler. Werte aus forge-plugin/src/main/resources/config.yml; bei Änderungen hier mit anpassen. -->
+<title>Emberforge Überblick</title>
+<style>
+/* Layout: eine Lesespalte wie ein Schmiedebuch, breite Tabellen scrollen in sich; Glut-Orange als einziger Akzent */
+:root {
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --fg: #1d2127;
+  --muted: #5b6370;
+  --line: #d8dce2;
+  --accent: #c2410c;
+  --accent-soft: #fde7da;
+  --chip: #eceef2;
+  /* Qualitätsfarben wie im Minecraft-Tooltip, für helle Fläche abgedunkelt */
+  --q-poor: #7d8590; --q-common: #3b4250; --q-good: #15803d; --q-exc: #0e8fa3; --q-mw: #b7791f; --q-leg: #c62828;
+  /* Metalle */
+  --m-copper: #b5643a; --m-iron: #8a9099; --m-gold: #c9a227; --m-diamond: #2bb3b1;
+  --font-display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15181d; --surface: #1d2128; --fg: #e8eaee; --muted: #9aa3b0; --line: #2f3540;
+  --accent: #fb8a4c; --accent-soft: #3a2418; --chip: #262b33;
+  --q-poor: #9aa3b0; --q-common: #f2f2f2; --q-good: #4ade80; --q-exc: #4fd6e8; --q-mw: #f6b73c; --q-leg: #f87171;
+  --m-copper: #d9875a; --m-iron: #b4bac3; --m-gold: #e8c547; --m-diamond: #4fd8d5;
+  color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #15181d; --surface: #1d2128; --fg: #e8eaee; --muted: #9aa3b0; --line: #2f3540;
+  --accent: #fb8a4c; --accent-soft: #3a2418; --chip: #262b33;
+  --q-poor: #9aa3b0; --q-common: #f2f2f2; --q-good: #4ade80; --q-exc: #4fd6e8; --q-mw: #f6b73c; --q-leg: #f87171;
+  --m-copper: #d9875a; --m-iron: #b4bac3; --m-gold: #e8c547; --m-diamond: #4fd8d5;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.6 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; margin: 0; letter-spacing: .01em; }
+h2 { font-size: 2rem; font-weight: 700; }
+h3 { font-size: 1.3rem; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 600 .78rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .12em; color: var(--accent); }
+section { display: flex; flex-direction: column; gap: 18px; }
+.lead { color: var(--muted); font-size: 1.05rem; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: .9em; }
+
+/* Hero */
+header.hero { padding-block: 48px 8px; display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 32px; }
+.hero h1 { font-size: clamp(2.8rem, 8vw, 4.6rem); font-weight: 700; }
+.hero h1 span { color: var(--accent); }
+.hero p { font-size: 1.15rem; color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 8px; }
+.fact { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-top: 3px solid var(--accent); }
+.fact b { font: 700 2rem/1 var(--font-display); }
+.fact span { color: var(--muted); font-size: .92rem; }
+
+/* Prinzipien */
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 28px; margin: 0; padding: 0; list-style: none; }
+.rules li { padding-left: 18px; position: relative; }
+.rules li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; background: var(--accent); transform: rotate(45deg); }
+
+/* Ablauf */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; counter-reset: s; }
+.steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.steps li::before { content: "Schritt " counter(s); font: 600 .75rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.steps h3 { font-size: 1.2rem; }
+.steps p { color: var(--muted); font-size: .96rem; }
+
+/* Tabellen */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 .78rem/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--chip); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.n { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.q { font-weight: 700; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.q::before { content: "✦"; }
+.q-poor { color: var(--q-poor); } .q-common { color: var(--q-common); } .q-good { color: var(--q-good); }
+.q-exc { color: var(--q-exc); } .q-mw { color: var(--q-mw); } .q-leg { color: var(--q-leg); }
+.note { color: var(--muted); font-size: .92rem; }
+
+/* Boni-Auswahl */
+.picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.group-label { width: 100%; font: 600 .75rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-top: 6px; }
+.picker button {
+  font: 600 .95rem/1 var(--font-body); color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; cursor: pointer;
+}
+.picker button:hover { border-color: var(--accent); }
+.picker button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.picker button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pool { display: flex; flex-direction: column; gap: 10px; }
+.pool-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.pool-head h3 { font-size: 1.6rem; }
+.pool-head span { color: var(--muted); }
+.perks { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
+.perk { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.perk h4 { margin: 0; font: 700 1.1rem/1.2 var(--font-display); letter-spacing: .02em; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.perk h4 small { font: 600 .7rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--q-mw); border: 1px solid currentColor; border-radius: 3px; padding: 3px 5px; }
+.perk p { font-size: .95rem; }
+.perk .vals { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .88rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; }
+.perk .vals b { color: var(--fg); font-family: var(--font-mono); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* Matrix */
+.matrix td, .matrix th { text-align: center; padding: 8px 6px; }
+.matrix td:first-child, .matrix th:first-child { text-align: left; padding-left: 12px; white-space: nowrap; }
+.matrix th.rot { font-size: .72rem; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.dot.rare { background: transparent; border: 2px solid var(--q-mw); }
+.matrix tr.sep td { background: var(--chip); font: 600 .75rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); text-align: left; padding: 7px 12px; }
+
+/* Sets und Metalle */
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.two > * { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.metal { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+.metal::before { content: ""; width: 12px; height: 12px; border-radius: 2px; background: var(--c); }
+
+/* Titel-Leiter */
+.ladder { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.rung { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rung .lvl { font: 700 1.5rem/1 var(--font-display); color: var(--accent); }
+.rung .t { font-weight: 600; font-size: .92rem; overflow-wrap: anywhere; }
+.rung .b { font-family: var(--font-mono); font-size: .82rem; color: var(--muted); }
+@media (max-width: 640px) { .ladder { grid-template-columns: repeat(2, 1fr); } }
+
+footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+footer p { max-width: none; }
+@media (prefers-reduced-motion: no-preference) { .perk { animation: in .25s ease both; } @keyframes in { from { transform: translateY(4px); } to { transform: none; } } }
+
+.bar { display: flex; flex-wrap: wrap; gap: 8px 22px; max-width: 980px; margin: 0 auto; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.bar a { color: var(--muted); text-decoration: none; font: 600 1rem/1.4 var(--font-body); }
+.bar a:hover, .bar a[aria-current] { color: var(--accent); }
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Seiten"><a href="index.html">Start</a><a href="server-uebersicht.html">Server-Übersicht</a><a href="emberforge-ueberblick.html" aria-current=page>Emberforge</a><a href="handbuch.html">Handbuch</a></nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Schmiede-Plugin für unseren Server · Version 1.0.7</div>
+  <h1>Ember<span>forge</span></h1>
+  <p>Glühende Barren, ein Amboss-Minispiel und ein eigener mcMMO-Skill: Wer gut schmiedet, bekommt bessere Werkzeuge, Waffen, Rüstung und Pfeile. Läuft auf Paper 26.3 mit normalem Minecraft, ohne Mods.</p>
+  <div class="facts">
+    <div class="fact"><b>4 × 14</b><span>Metalle × Gegenstandsarten</span></div>
+    <div class="fact"><b>6</b><span>Qualitätsstufen</span></div>
+    <div class="fact"><b>33</b><span>Spezial-Boni</span></div>
+    <div class="fact"><b>5</b><span>Schmiede-Titel</span></div>
+    <div class="fact"><b>0–100</b><span>Level im Skill Schmiedekunst</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="eyebrow">Grundsätze</div>
+  <h2>Was immer gilt</h2>
+  <ul class="rules">
+    <li><b>Normales Craften bleibt.</b> Schmieden ist ein zusätzlicher Weg, kein Zwang.</li>
+    <li><b>Nie schlechter als Vanilla.</b> Schon „Gewöhnlich“ hält 10 % länger als das gecraftete Gegenstück.</li>
+    <li><b>Verzauberungen wirken normal.</b> Boni laufen über Haltbarkeit und Attribute und stapeln mit Effizienz, Schärfe &amp; Co.</li>
+    <li><b>Netherite wie gewohnt.</b> Das Upgrade am Schmiedetisch übernimmt Qualität, Boni und Optik.</li>
+    <li><b>Keine Mods nötig.</b> Ein freiwilliges Ressourcenpaket zeigt Hammer, Teile, glühende Barren und den Qualitäts-Stern.</li>
+    <li><b>Keine XP-Schleife.</b> Geschmiedetes lässt sich nicht am mcMMO-Bergungs-Amboss zerlegen. Am Amboss mit Hammer gibt es stattdessen „Verwerten“: Einschmelzen (halbes Material × Haltbarkeit, mit Goldhammer drei Viertel, Rest als Nuggets) oder Umschmieden (Boni neu würfeln für 1 glühenden Barren bzw. 1 Diamant), beides ohne XP.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="eyebrow">Ablauf</div>
+  <h2>Vom Barren zum fertigen Gegenstand</h2>
+  <ol class="steps">
+    <li><h3>Hammer bauen</h3><p>An der Werkbank aus 3 Barren (Kupfer, Eisen, Gold) oder 3 Diamanten und 2 Stöcken, Netherite am Schmiedetisch. Bessere Hämmer halten länger, Kupfer gibt +20 % XP, Gold 75 % statt 50 % beim Einschmelzen, Diamant und Netherite beruhigen die Markierung. Verzauberbar mit Haltbarkeit und Reparatur.</p></li>
+    <li><h3>Barren erhitzen</h3><p>Kupfer, Eisen oder Gold im Ofen (10 s) oder Schmelzofen (5 s). Glühende Barren kühlen nach 3 Minuten ab, der Countdown steht im Tooltip. Glühende Barren lassen sich per Klick zusammenlegen, der Amboss holt fehlende aus dem Inventar. Diamant braucht einen glühenden Eisenkern.</p></li>
+    <li><h3>Amboss öffnen</h3><p>Hammer in die Hand, Rechtsklick auf einen Amboss. Ohne Hammer bleibt der Amboss normal.</p></li>
+    <li><h3>Rezept wählen</h3><p>Barren einlegen, Gegenstand auf der Auswahl-Seite wählen. Materialmengen wie beim Vanilla-Rezept.</p></li>
+    <li><h3>Minispiel</h3><p>3 bis 7 Hammerschläge, jeweils wenn die Markierung im grünen Bereich steht. Nach jedem Schlag springt sie zufällig, dazu gelegentlich die „unruhige Hand“.</p></li>
+    <li><h3>Fertigstellen</h3><p>Rüstung kommt fertig heraus. Werkzeuge und Waffen kommen als Teil und werden an der Werkbank mit Stöcken zusammengesetzt. 1 Barren ergibt 16 Pfeilspitzen. Ein Schildbuckel wird mit 6 Brettern zum Schild (Banner bleibt möglich), eine Abzugsmechanik ersetzt den Eisenbarren im Armbrust-Rezept. Scheren kommen fertig heraus.</p></li>
+  </ol>
+  <p class="note">Schmiedbar: Spitzhacke, Axt, Schaufel, Hacke, Schwert, Speer, Helm, Brustplatte, Hose, Stiefel, Pfeilspitzen, Schild, Schere und Armbrust, jeweils aus
+    <span class="metal" style="--c: var(--m-copper)">Kupfer</span>,
+    <span class="metal" style="--c: var(--m-iron)">Eisen</span>,
+    <span class="metal" style="--c: var(--m-gold)">Gold</span> und
+    <span class="metal" style="--c: var(--m-diamond)">Diamant</span>.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Qualität</div>
+  <h2>Je besser die Schläge, desto besser das Stück</h2>
+  <p class="lead">Die Qualität ergibt sich aus der Trefferquote im Minispiel. Höhere Stufen schaltet das Skill-Level frei. Zum Vergleich: Effizienz I gibt +2 Abbautempo.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Qualität</th><th>frei ab Level</th><th>Haltbarkeit</th><th>Abbautempo</th><th>Angriffsschaden</th><th>Spezial-Boni</th><th>Schmiede-XP</th></tr></thead>
+      <tbody>
+        <tr><td><span class="q q-poor">Mangelhaft</span></td><td class="n">–</td><td class="n">wie Vanilla</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">× 0,6</td></tr>
+        <tr><td><span class="q q-common">Gewöhnlich</span></td><td class="n">0</td><td class="n">+10 %</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">× 1,0</td></tr>
+        <tr><td><span class="q q-good">Gut</span></td><td class="n">3</td><td class="n">+25 %</td><td class="n">+1</td><td class="n">+0,5</td><td class="n">–</td><td class="n">× 1,25</td></tr>
+        <tr><td><span class="q q-exc">Exzellent</span></td><td class="n">10</td><td class="n">+40 %</td><td class="n">+2</td><td class="n">+1</td><td class="n">1</td><td class="n">× 1,5</td></tr>
+        <tr><td><span class="q q-mw">Meisterhaft</span></td><td class="n">20</td><td class="n">+60 %</td><td class="n">+4</td><td class="n">+1,5</td><td class="n">2</td><td class="n">× 2,0</td></tr>
+        <tr><td><span class="q q-leg">Legendär</span></td><td>100 <b>und</b> jeder Schlag perfekt</td><td class="n">+80 %</td><td class="n">+5</td><td class="n">+2</td><td class="n">2</td><td class="n">× 2,5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Angriffsschaden gilt für Schwerter, Äxte und Speere und stapelt mit Schärfe. Mit Ressourcenpaket zeigt ein Stern in der Qualitätsfarbe die Stufe direkt im Inventar.</p>
+</section>
+
+<section id="boni">
+  <div class="eyebrow">Spezial-Boni</div>
+  <h2>Welche Boni in welchem Gegenstand stecken können</h2>
+  <p class="lead">Exzellente Stücke bekommen 1 zufälligen Bonus aus dem Pool ihrer Art, meisterhafte und legendäre 2 verschiedene. Die Werte hängen nicht von der Qualität ab, sondern vom Titel des Schmieds: Ein Legendärer Schmied schmiedet sie 20 % stärker. Im Tooltip stehen immer die genauen Zahlen.</p>
+
+  <div class="picker" role="group" aria-label="Gegenstand wählen" id="picker"></div>
+
+  <div class="pool" aria-live="polite">
+    <div class="pool-head"><h3 id="pool-title">Spitzhacke</h3><span id="pool-count"></span></div>
+    <div class="perks" id="pool-perks"></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Alle Boni auf einen Blick</div>
+  <h3>Bonus-Pools je Gegenstand</h3>
+  <div class="tbl">
+    <table class="matrix" id="matrix"></table>
+  </div>
+  <p class="note"><span class="dot"></span> möglich ab Exzellent &nbsp;·&nbsp; <span class="dot rare"></span> nur Meisterhaft und Legendär, selten (etwa 5 % der meisterhaften Stiefel)</p>
+</section>
+
+<section>
+  <div class="eyebrow">Pfeile</div>
+  <h2>Geschmiedete Pfeile</h2>
+  <div class="two">
+    <div>
+      <p>1 glühender Barren ergibt 16 Pfeilspitzen, an der Werkbank wird daraus mit Stock und Feder ein Stapel aus 4 Pfeilen. Alle Pfeile einer Charge tragen dieselben Boni und bleiben stapelbar.</p>
+      <p class="note">Eine Partikelspur in Metallfarbe ab 3 Blöcken Flugstrecke zeigt, wohin der Pfeil fliegt. Geschmiedete Pfeile werden auch mit Unendlichkeit verbraucht. Bögen werden nicht geschmiedet, Armbrüste schon.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Eigenschaft</th><th>Wert</th></tr></thead>
+        <tbody>
+          <tr><td>Schaden nach Qualität</td><td class="n">Gut +5 % … Legendär +20 %</td></tr>
+          <tr><td><span class="metal" style="--c: var(--m-iron)">Eisenspitze</span></td><td class="n">+5 % Schaden</td></tr>
+          <tr><td><span class="metal" style="--c: var(--m-diamond)">Diamantspitze</span></td><td class="n">+10 % Schaden</td></tr>
+          <tr><td><span class="metal" style="--c: var(--m-gold)">Goldspitze</span></td><td class="n">fliegt 20 % schneller</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Rüstungs-Sets</div>
+  <h2>Vier Teile, zwei Arten von Set-Bonus</h2>
+  <div class="two">
+    <div>
+      <h3>Herz-Bonus</h3>
+      <p class="note">Alle vier Teile geschmiedet. Es zählt das schlechteste Teil.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Alle vier mindestens</th><th>Bonus</th></tr></thead>
+          <tbody>
+            <tr><td><span class="q q-exc">Exzellent</span></td><td class="n">+1 Herz</td></tr>
+            <tr><td><span class="q q-mw">Meisterhaft</span></td><td class="n">+2 Herzen</td></tr>
+            <tr><td><span class="q q-leg">Legendär</span></td><td class="n">+3 Herzen</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h3>Material-Bonus</h3>
+      <p class="note">Alle vier Teile aus demselben Metall, Qualität egal. Gilt zusätzlich zum Herz-Bonus.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Set</th><th>Bonus</th></tr></thead>
+          <tbody>
+            <tr><td><span class="metal" style="--c: var(--m-copper)">Lehrlingsfleiß</span></td><td>+15 % Schmiedekunst-XP</td></tr>
+            <tr><td><span class="metal" style="--c: var(--m-iron)">Eiserner Stand</span></td><td>+1 Rüstung</td></tr>
+            <tr><td><span class="metal" style="--c: var(--m-gold)">Goldrausch</span></td><td>+25 % Erfahrung aus Erfahrungskugeln</td></tr>
+            <tr><td><span class="metal" style="--c: var(--m-diamond)">Unbeugsam</span></td><td>immun gegen Schwäche und Abbaulähmung (auch Netherite)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">mcMMO-Skill</div>
+  <h2>Schmiedekunst</h2>
+  <p class="lead">Ein eigener mcMMO-Skill im Standard-Modus (Level 0–100), aufrufbar mit <code>/schmiedekunst</code>. XP gibt es nur fürs Schmieden am Amboss: pro verarbeitetem Barren, danach mal Qualitätsfaktor.</p>
+  <div class="two">
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Unterfähigkeit</th><th>Wirkung</th><th>Stufen ab Level</th></tr></thead>
+        <tbody>
+          <tr><td><b>Ruhige Hand</b></td><td>breiterer grüner Bereich (ab Level 5 drei Felder statt einem), seltener eine unruhige Hand</td><td class="n">1, 2, 3, 5, 8, 10, 15, 20</td></tr>
+          <tr><td><b>Gespür für Güte</b></td><td>schaltet Gut, Exzellent und Meisterhaft frei</td><td class="n">1, 3, 10, 20</td></tr>
+          <tr><td><b>Schwäbischer Schmied</b></td><td>5 / 10 / 15 % Chance, einen Barren zurückzubekommen</td><td class="n">4, 10, 18</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Metall</th><th>XP pro Barren</th></tr></thead>
+        <tbody>
+          <tr><td><span class="metal" style="--c: var(--m-copper)">Kupfer</span></td><td class="n">600</td></tr>
+          <tr><td><span class="metal" style="--c: var(--m-gold)">Gold</span></td><td class="n">800</td></tr>
+          <tr><td><span class="metal" style="--c: var(--m-iron)">Eisen</span></td><td class="n">1.000</td></tr>
+          <tr><td><span class="metal" style="--c: var(--m-diamond)">Diamant</span></td><td class="n">2.500</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="note">Bremse gegen Dauerschmieden: Ab 60.000 Schmiede-XP in 10 Minuten sinken die XP schrittweise. Wer normal spielt, merkt davon nichts. Level 100 braucht so mindestens rund 17 Stunden reine Schmiedezeit.</p>
+
+  <h3>Schmiede-Titel</h3>
+  <p class="note">Der Titel steht im Tooltip jedes geschmiedeten Stücks („Gefertigt vom … Schmied …“) und macht dessen Spezial-Boni stärker, +4 % je Stufe.</p>
+  <div class="ladder">
+    <div class="rung"><span class="lvl">20</span><span class="t">Außergewöhnlicher Schmied</span><span class="b">Boni +4 %</span></div>
+    <div class="rung"><span class="lvl">40</span><span class="t">Exzellenter Schmied</span><span class="b">Boni +8 %</span></div>
+    <div class="rung"><span class="lvl">60</span><span class="t">Meisterhafter Schmied</span><span class="b">Boni +12 %</span></div>
+    <div class="rung"><span class="lvl">80</span><span class="t">Epischer Schmied</span><span class="b">Boni +16 %</span></div>
+    <div class="rung"><span class="lvl">100</span><span class="t">Legendärer Schmied</span><span class="b">Boni +20 %</span></div>
+  </div>
+
+  <h3>Amboss-Können</h3>
+  <p class="note">Am normalen Amboss (ohne Hammer) sparen erfahrene Schmiede Erfahrungslevel, und der Amboss nutzt sich langsamer ab. „Zu teuer!“ gilt weiter ab 40 Level, nach dem Rabatt. Ein Legendärer Schmied hält zusätzlich die „Strafe für frühere Arbeit“ eines Gegenstands einmal an: Er bleibt dauerhaft eine Stufe hinter Vanilla und verträgt eine Verzauberung mehr.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Titel (ab Level)</th><th>Levelkosten</th><th>Abnutzung je Benutzung</th></tr></thead>
+      <tbody>
+        <tr><td>ohne Titel (Vanilla)</td><td class="n">voll</td><td class="n">12 %</td></tr>
+        <tr><td>Außergewöhnlich (20)</td><td class="n">−10 %</td><td class="n">10 %</td></tr>
+        <tr><td>Exzellent (40)</td><td class="n">−15 %</td><td class="n">8 %</td></tr>
+        <tr><td>Meisterhaft (60)</td><td class="n">−20 %</td><td class="n">6 %</td></tr>
+        <tr><td>Episch (80)</td><td class="n">−25 %</td><td class="n">4 %</td></tr>
+        <tr><td>Legendär (100)</td><td class="n">−30 %</td><td class="n">3 %</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>Werte vom Stand Emberforge 1.0.7. Bereits geschmiedete Gegenstände behalten ihre Werte, auch wenn sich später etwas ändert.</p>
+  <p>Credits: mcMMO von mcMMO-Dev (GPL-3.0, eigener Fork mit Schmiedekunst) · Mechanik nach dem Vorbild der Mod Overgeared (MIT, kein Code und keine Grafik übernommen) · Grafiken auf Basis von Tinkers' Construct von SlimeKnights (MIT) · Server-Software Paper.</p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  // Werte aus config.yml (perks) und PerkText; "leg" = mit Titel Legendärer Schmied (× 1,2)
+  const P = {
+    HARDENED:   { n: "Gehärtet", d: "Chance, bei Benutzung keine Haltbarkeit zu verlieren.", b: "20 %", l: "24 %" },
+    ORE_SENSE:  { n: "Erzgespür", d: "Chance auf doppelte Erfahrung beim Erzabbau.", b: "25 %", l: "30 %" },
+    WORK_FRENZY:{ n: "Schaffensrausch", d: "20 Blöcke in 30 Sekunden geben kurz Eile I.", b: "5 s Eile I", l: "6 s Eile I" },
+    REACH:      { n: "Langer Arm", d: "Mehr Reichweite beim Abbauen (Vanilla: 4,5 Blöcke).", b: "+0,5 Blöcke", l: "+0,6 Blöcke" },
+    COLLECTOR:  { n: "Sammler", d: "Abgebautes landet direkt im Inventar.", b: "", l: "" },
+    BROAD_STROKE:{ n: "Breitschlag", d: "Pfad bzw. Ackerboden 3×3 auf einmal. Kostet 1 Haltbarkeit pro zusätzlichem Block.", b: "", l: "" },
+    HEAVY_BLOW: { n: "Wuchtschlag", d: "Chance auf deutlich mehr Schaden. Nicht bei der Axt, die hat schon mcMMO-Kritische Treffer.", b: "10 % für +50 %", l: "12 % für +60 %" },
+    BALANCED:   { n: "Ausbalanciert", d: "Schneller zuschlagen.", b: "+10 % Angriffstempo", l: "+12 %" },
+    PARRY:      { n: "Parade", d: "Chance, Nahkampfschaden zu halbieren (Waffe in der Haupthand).", b: "10 %", l: "12 %" },
+    LIFESTEAL:  { n: "Lebensraub", d: "Chance, einen Teil des verursachten Schadens als Heilung zu bekommen.", b: "15 %, heilt 20 %", l: "18 %, heilt 24 %" },
+    WEAKEN:     { n: "Verunsichern", d: "Chance, den Gegner kurz zu schwächen (Schwäche I).", b: "10 %, 2 s", l: "12 %, 2,4 s" },
+    BATTLE_SPIRIT:{ n: "Kampfgeist", d: "Nach einem Sieg kurz Tempo I.", b: "3 s", l: "3,6 s" },
+    SWORD_REACH:{ n: "Langer Arm", d: "Mehr Nahkampfreichweite (Vanilla: 3 Blöcke). Nur Schwert, der Speer ist schon lang.", b: "+0,25 Blöcke", l: "+0,3 Blöcke" },
+    REINFORCED: { n: "Verstärkt", d: "Zusätzliche Rüstungshärte.", b: "+1 Härte", l: "+1,2" },
+    LIGHTWEIGHT:{ n: "Leichtgewicht", d: "Etwas höheres Lauftempo. Stiefel bekommen stattdessen Flinke Sohlen.", b: "+2 % Tempo", l: "+2,4 %" },
+    HEAT_FORGED:{ n: "Hitzegeschmiedet", d: "Weniger Feuer- und Lavaschaden.", b: "−2,5 %", l: "−3 %" },
+    STEADFAST:  { n: "Standfest", d: "Weniger Rückstoß.", b: "+10 % Resistenz", l: "+12 %" },
+    ENDURANCE:  { n: "Ausdauer", d: "Weniger Hungerverbrauch.", b: "−10 %", l: "−12 %" },
+    SPRING:     { n: "Sprungfeder", d: "Etwas höhere Sprungkraft (etwa 1,4 statt 1,25 Blöcke).", b: "+8 %", l: "+9,6 %" },
+    SWIFT_SOLES:{ n: "Flinke Sohlen", d: "Höheres Lauftempo (Tempo-I-Trank zum Vergleich: +20 %).", b: "+5 % Tempo", l: "+6 %" },
+    SURE_STEP:  { n: "Sicherer Tritt", d: "Volle Blöcke ohne Springen hochlaufen (Schritthöhe 0,6 → 1,0).", b: "", l: "", rare: true },
+    BARBED:     { n: "Widerhaken", d: "Treffer verlangsamen das Ziel kurz (Langsamkeit I).", b: "2 s", l: "2,4 s" },
+    ARMOR_PIERCER:{ n: "Rüstungsbrecher", d: "Ignoriert einen Teil der Rüstung des Ziels.", b: "10 %", l: "12 %" },
+    QUICK_GUARD:{ n: "Schnelle Deckung", d: "Der Schild ist schneller oben (Vanilla 0,25 s).", b: "0,10 s", l: "0,07 s" },
+    UNSHAKEN:   { n: "Standhaft", d: "Eine Axt sperrt den Schild kürzer (Vanilla 5 s).", b: "3 s", l: "2,6 s" },
+    TOUGH_RIM:  { n: "Zäher Beschlag", d: "Blocken kostet weniger Haltbarkeit.", b: "−50 %", l: "−60 %" },
+    RETRIBUTION:{ n: "Vergeltung", d: "Blocken stößt Nahkämpfer zurück.", b: "Stärke 0,6", l: "0,72" },
+    ARROW_CATCHER:{ n: "Pfeilfänger", d: "Chance, einen geblockten normalen Pfeil ins Inventar zu bekommen.", b: "25 %", l: "30 %" },
+    RICH_FLEECE:{ n: "Reiche Schur", d: "Chance auf +1 Wolle je Schaf (Vanilla 1–3).", b: "30 %", l: "36 %" },
+    WIDE_CUT:   { n: "Weiter Schnitt", d: "Schert alle Schafe im Umkreis mit, 1 Haltbarkeit je Schaf.", b: "2 Blöcke", l: "" },
+    TENSION:    { n: "Spannkraft", d: "Pfeile fliegen schneller, treffen dadurch härter und weiter.", b: "+15 %", l: "+18 %" },
+    STEADY_AIM: { n: "Treffsicher", d: "Weniger Streuung, auch bei Mehrfachschuss.", b: "−50 %", l: "−60 %" },
+    THRIFTY_SHOT:{ n: "Sparsamer Schütze", d: "Chance, beim Laden keinen normalen Pfeil zu verbrauchen.", b: "20 %", l: "24 %" }
+  };
+  const TOOLS = ["HARDENED", "WORK_FRENZY", "REACH", "COLLECTOR"];
+  const WEAP = ["BALANCED", "PARRY", "LIFESTEAL", "WEAKEN", "BATTLE_SPIRIT"];
+  const ARMOR = ["REINFORCED", "HEAT_FORGED", "STEADFAST"];
+  const G = [
+    { id: "PICKAXE", n: "Spitzhacke", g: "Werkzeuge", p: ["HARDENED", "ORE_SENSE", "WORK_FRENZY", "REACH", "COLLECTOR"] },
+    { id: "AXE", n: "Axt", g: "Werkzeuge", p: TOOLS.concat(WEAP), note: "Werkzeug und Waffe zugleich" },
+    { id: "SHOVEL", n: "Schaufel", g: "Werkzeuge", p: TOOLS.concat(["BROAD_STROKE"]) },
+    { id: "HOE", n: "Hacke", g: "Werkzeuge", p: TOOLS.concat(["BROAD_STROKE"]) },
+    { id: "SHEARS", n: "Schere", g: "Werkzeuge", p: ["HARDENED", "COLLECTOR", "RICH_FLEECE", "WIDE_CUT"], note: "Diamant hält 50 % länger, Gold schneidet schneller (+2)" },
+    { id: "SWORD", n: "Schwert", g: "Waffen", p: ["HEAVY_BLOW"].concat(WEAP, ["SWORD_REACH"]) },
+    { id: "SPEAR", n: "Speer", g: "Waffen", p: ["HEAVY_BLOW"].concat(WEAP) },
+    { id: "HELMET", n: "Helm", g: "Rüstung", p: ["REINFORCED", "LIGHTWEIGHT", "HEAT_FORGED", "STEADFAST"] },
+    { id: "CHESTPLATE", n: "Brustplatte", g: "Rüstung", p: ["REINFORCED", "LIGHTWEIGHT", "HEAT_FORGED", "STEADFAST", "ENDURANCE"] },
+    { id: "LEGGINGS", n: "Hose", g: "Rüstung", p: ["REINFORCED", "LIGHTWEIGHT", "HEAT_FORGED", "STEADFAST", "ENDURANCE"] },
+    { id: "BOOTS", n: "Stiefel", g: "Rüstung", p: ARMOR.concat(["SPRING", "SWIFT_SOLES", "SURE_STEP"]) },
+    { id: "ARROW", n: "Pfeile", g: "Munition", p: ["BARBED", "ARMOR_PIERCER"], note: "Exzellent: einer davon, Meisterhaft und Legendär: beide" },
+    { id: "SHIELD", n: "Schild", g: "Schild", p: ["QUICK_GUARD", "UNSHAKEN", "TOUGH_RIM", "RETRIBUTION", "ARROW_CATCHER"], note: "Diamant hält 50 % länger, Gold ist schneller oben" },
+    { id: "CROSSBOW", n: "Armbrust", g: "Fernkampf", p: ["HARDENED", "TENSION", "STEADY_AIM", "THRIFTY_SHOT"], note: "Diamant hält 50 % länger, aus Gold fliegen Pfeile 10 % schneller" }
+  ];
+  // Matrix-Zeilen in Gruppen, damit gleichnamige Boni (Langer Arm) unterscheidbar bleiben
+  const ROWS = [
+    ["Werkzeug-Boni", ["HARDENED", "ORE_SENSE", "WORK_FRENZY", "REACH", "COLLECTOR", "BROAD_STROKE"]],
+    ["Waffen-Boni", ["HEAVY_BLOW", "BALANCED", "PARRY", "LIFESTEAL", "WEAKEN", "BATTLE_SPIRIT", "SWORD_REACH"]],
+    ["Rüstungs-Boni", ["REINFORCED", "LIGHTWEIGHT", "HEAT_FORGED", "STEADFAST", "ENDURANCE", "SPRING", "SWIFT_SOLES", "SURE_STEP"]],
+    ["Pfeil-Boni", ["BARBED", "ARMOR_PIERCER"]],
+    ["Schild-Boni", ["QUICK_GUARD", "UNSHAKEN", "TOUGH_RIM", "RETRIBUTION", "ARROW_CATCHER"]],
+    ["Scheren-Boni", ["RICH_FLEECE", "WIDE_CUT"]],
+    ["Armbrust-Boni", ["TENSION", "STEADY_AIM", "THRIFTY_SHOT"]]
+  ];
+  const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+  const picker = document.getElementById("picker");
+  let lastGroup = "";
+  G.forEach(g => {
+    if (g.g !== lastGroup) { const l = document.createElement("span"); l.className = "group-label"; l.textContent = g.g; picker.appendChild(l); lastGroup = g.g; }
+    const b = document.createElement("button");
+    b.type = "button"; b.id = "pick-" + g.id; b.textContent = g.n; b.dataset.id = g.id;
+    b.addEventListener("click", () => show(g.id));
+    picker.appendChild(b);
+  });
+
+  function show(id) {
+    const g = G.find(x => x.id === id) || G[0];
+    picker.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === g.id)));
+    document.getElementById("pool-title").textContent = g.n;
+    document.getElementById("pool-count").textContent = g.p.length + " mögliche Boni" + (g.note ? " · " + g.note : "");
+    document.getElementById("pool-perks").innerHTML = g.p.map(k => {
+      const p = P[k];
+      const vals = p.b ? `<div class="vals"><span>Grundwert <b>${esc(p.b)}</b></span><span>Legendärer Schmied <b>${esc(p.l)}</b></span></div>` : "";
+      return `<article class="perk"><h4>${esc(p.n)}${p.rare ? "<small>nur Meisterhaft+ · selten</small>" : ""}</h4><p>${esc(p.d)}</p>${vals}</article>`;
+    }).join("");
+    try { localStorage.setItem("ef-gear", g.id); } catch (e) {}
+  }
+
+  // Matrix
+  const m = document.getElementById("matrix");
+  let html = "<thead><tr><th>Bonus</th>" + G.map(g => `<th class="rot">${esc(g.n)}</th>`).join("") + "</tr></thead><tbody>";
+  ROWS.forEach(([label, keys]) => {
+    html += `<tr class="sep"><td colspan="${G.length + 1}">${label}</td></tr>`;
+    keys.forEach(k => {
+      html += `<tr><td>${esc(P[k].n)}</td>` + G.map(g => g.p.includes(k)
+        ? `<td><span class="dot${P[k].rare ? " rare" : ""}" title="${esc(P[k].n)}: ${esc(g.n)}"></span></td>` : "<td></td>").join("") + "</tr>";
+    });
+  });
+  m.innerHTML = html + "</tbody>";
+
+  let start = "PICKAXE";
+  try { start = localStorage.getItem("ef-gear") || start; } catch (e) {}
+  show(start);
+})();
+</script>
+</body>
+</html>

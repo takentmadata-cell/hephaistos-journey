@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hephaistos&#x27; Journey</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFjElEQVR42uVbPWhbVxQ+MrIM4Q2KRGxoZA+hQ3CLKEZT6ODBdApphtKhkzGFehABg4cOxU5EhgyGgNHggkk1dTAd1KBCCBk0mECNEMakwYMxwX4xSEbyGx4BPxu/DtKV77u6/+89SbHPcn3fzz3nfOc75/48GeCaS4S8kDAM9yo73LTtCBOAhGG4lbVvr3TEM/ObHhCGrnsKXHsAorybU7+89Y9w5ML3GBeuvzhVf7+nBwAuRmwYbOdMqf/p7BQ2SmXfAPx4fxpuDI8o68f7vgEgB5PpD7VLzdZWRdv5V/+81NYfSA0wYsNK7cnJa08/KFG1g2y1AbCdMw+dRP2bN7+Tpp+KyOqn9X0zAA2q0i+MXwQKABpPxx5tAFSRDiPyYdszJEN/HeTDEJ6+k5PXWvZEZemP2sPnt2B84bjrOt6S9EeVPCgG0Fq89pCtNgA05+GnAhzCLBcEgFMAAHiRas3hfuVFim6PbBsYA8YXjoXOk4hfuEOe+/mxFjhzJsCDdBwAACYn4vCs9KGz2KE9L2KArD2+1wHjC8dK8y5+HXcGyeREHN4fWAAAkB87FVbvvqwDdFrW+yznac/TAPNrT+grQbIA4vM3Kcj5yYk4Ux8uNIYMHAM6Bw+ZWJfxNCFZgMbBn8fHOnx+K1AGdBXBd9tH3BzO1ka0kJZxHjEmW6M///2vKc8sxLKDtJP0qWcHIiQLyOu0FOCN8fczE+DPS+dpwmJaYADwFLDu8d6hsYD3PM/5UI/EVJHVTQE/omOjEIB41FW+z6K+zCwgGofUp2OfEgDWeYSLNO0+zwmyL8sC9B6pD/VZ0RfZp80AdB21OvTjOc9iEdKD66fpJp/zxQA0GG7U06QjhbBKCsimDq6X1E+OIbIvGkQNkAFhzmz/YTqday93LE+bLl7e28mAlF7WgknW/qiqc5lMDCoVh2kEy/lG840SO5KJGdh5yE6DbG1EqFcmOFFZ+tPkadKB3xrsInd7ZhQ+vqm3Ogercp5vVj1dzxicyNKib51H9GtAddcSviyTY+miA43tB8r1oZFPeVKCBr5M+lrnEajuWuoMmLrbnpv3mtQKjdIAP+AgcxyKrYsfH7/SLpTJrCn3oEkDxIFH04lLX0QANG07Mru27xbm73AjShPeJ7C05rFYUJ/VCm0AZtf2u34fIP1pbM5socwyivf5a3FpRct4P5/UZIULwGq52RWNXhjVS2ECMLu274k26fj7/94NvHOVfzfVAcDrADrS1qXwIAkt/4UpUJi/A9VdC1Zyi1cGCOWlMAB0VmTpKwiEEICpu3FY3wX4OW7DzsMY3J4ZhWR2kVntdWvDwYd9rffqtSOom3tcFvtmAG2VBgBdS1TEEL9gqDqN7MFtWrcM7gKIC4DMgoiXKiRLggIDdxzXpVsApc4DOmlgGV3KeMob+ZQnMkEKa5eIRDb6whQgNxFP/voEyz/cGJgCRgvAumVQbVfeDTZtO4KvBHEQZFmAmLCSW4TJr74OhP686JO2odUsi/7CFJAFYRBEx3mpGvA5gKDrvHQRZIEgSoNk1oRk1oSNUtn3LDA69gVslMqQLjqQLjrc1JN1HoDy/wI8SRiG+2g64bmGiiKaf9FByZx5uYMs/FEIbCG09CTX2ec38qmu6Ks4r70Q4s0M6GRoo1SWclxVcstLnfGT7c0aGRQVUT7Up7EAPztQibrfpTDOBjxdQwWABsJquantuN+9AAmEKgBaKdAqiuABYWur0rdDktzyEtRrR71JARoTVstNGE192ffpsG7u9YYBJBM+5/MA3z+RUUV80CQw4wfh/w11ghFK9BAYovn57bYF974Rb1vRFBsG20KlrywQPKfDTrOe5K8KEGFGu28AyADRa8f7KgnDcBOG4T6+P+Giv+E6yiA4/j87Vz6wpt7+wQAAAABJRU5ErkJggg==">
+<style>
+/* Layout: eine Lesespalte wie ein Schmiedebuch, breite Tabellen scrollen in sich; Glut-Orange als einziger Akzent */
+:root {
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --fg: #1d2127;
+  --muted: #5b6370;
+  --line: #d8dce2;
+  --accent: #c2410c;
+  --accent-soft: #fde7da;
+  --chip: #eceef2;
+  /* Qualitätsfarben wie im Minecraft-Tooltip, für helle Fläche abgedunkelt */
+  --q-poor: #7d8590; --q-common: #3b4250; --q-good: #15803d; --q-exc: #0e8fa3; --q-mw: #b7791f; --q-leg: #c62828;
+  /* Metalle */
+  --m-copper: #b5643a; --m-iron: #8a9099; --m-gold: #c9a227; --m-diamond: #2bb3b1;
+  --font-display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15181d; --surface: #1d2128; --fg: #e8eaee; --muted: #9aa3b0; --line: #2f3540;
+  --accent: #fb8a4c; --accent-soft: #3a2418; --chip: #262b33;
+  --q-poor: #9aa3b0; --q-common: #f2f2f2; --q-good: #4ade80; --q-exc: #4fd6e8; --q-mw: #f6b73c; --q-leg: #f87171;
+  --m-copper: #d9875a; --m-iron: #b4bac3; --m-gold: #e8c547; --m-diamond: #4fd8d5;
+  color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #15181d; --surface: #1d2128; --fg: #e8eaee; --muted: #9aa3b0; --line: #2f3540;
+  --accent: #fb8a4c; --accent-soft: #3a2418; --chip: #262b33;
+  --q-poor: #9aa3b0; --q-common: #f2f2f2; --q-good: #4ade80; --q-exc: #4fd6e8; --q-mw: #f6b73c; --q-leg: #f87171;
+  --m-copper: #d9875a; --m-iron: #b4bac3; --m-gold: #e8c547; --m-diamond: #4fd8d5;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.6 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; margin: 0; letter-spacing: .01em; }
+h2 { font-size: 2rem; font-weight: 700; }
+h3 { font-size: 1.3rem; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 600 .78rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .12em; color: var(--accent); }
+section { display: flex; flex-direction: column; gap: 18px; }
+.lead { color: var(--muted); font-size: 1.05rem; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: .9em; }
+
+/* Hero */
+header.hero { padding-block: 48px 8px; display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 32px; }
+.hero h1 { font-size: clamp(2.8rem, 8vw, 4.6rem); font-weight: 700; }
+.hero h1 span { color: var(--accent); }
+.hero p { font-size: 1.15rem; color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 8px; }
+.fact { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-top: 3px solid var(--accent); }
+.fact b { font: 700 2rem/1 var(--font-display); }
+.fact span { color: var(--muted); font-size: .92rem; }
+
+/* Prinzipien */
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 28px; margin: 0; padding: 0; list-style: none; }
+.rules li { padding-left: 18px; position: relative; }
+.rules li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; background: var(--accent); transform: rotate(45deg); }
+
+/* Ablauf */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; counter-reset: s; }
+.steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.steps li::before { content: "Schritt " counter(s); font: 600 .75rem/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.steps h3 { font-size: 1.2rem; }
+.steps p { color: var(--muted); font-size: .96rem; }
+
+/* Tabellen */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 .78rem/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--chip); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.n { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.q { font-weight: 700; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.q::before { content: "✦"; }
+.q-poor { color: var(--q-poor); } .q-common { color: var(--q-common); } .q-good { color: var(--q-good); }
+.q-exc { color: var(--q-exc); } .q-mw { color: var(--q-mw); } .q-leg { color: var(--q-leg); }
+.note { color: var(--muted); font-size: .92rem; }
+
+/* Boni-Auswahl */
+.picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.group-label { width: 100%; font: 600 .75rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-top: 6px; }
+.picker button {
+  font: 600 .95rem/1 var(--font-body); color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; cursor: pointer;
+}
+.picker button:hover { border-color: var(--accent); }
+.picker button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.picker button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pool { display: flex; flex-direction: column; gap: 10px; }
+.pool-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.pool-head h3 { font-size: 1.6rem; }
+.pool-head span { color: var(--muted); }
+.perks { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
+.perk { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.perk h4 { margin: 0; font: 700 1.1rem/1.2 var(--font-display); letter-spacing: .02em; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.perk h4 small { font: 600 .7rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--q-mw); border: 1px solid currentColor; border-radius: 3px; padding: 3px 5px; }
+.perk p { font-size: .95rem; }
+.perk .vals { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .88rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; }
+.perk .vals b { color: var(--fg); font-family: var(--font-mono); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* Matrix */
+.matrix td, .matrix th { text-align: center; padding: 8px 6px; }
+.matrix td:first-child, .matrix th:first-child { text-align: left; padding-left: 12px; white-space: nowrap; }
+.matrix th.rot { font-size: .72rem; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.dot.rare { background: transparent; border: 2px solid var(--q-mw); }
+.matrix tr.sep td { background: var(--chip); font: 600 .75rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); text-align: left; padding: 7px 12px; }
+
+/* Sets und Metalle */
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.two > * { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.metal { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+.metal::before { content: ""; width: 12px; height: 12px; border-radius: 2px; background: var(--c); }
+
+/* Titel-Leiter */
+.ladder { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.rung { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rung .lvl { font: 700 1.5rem/1 var(--font-display); color: var(--accent); }
+.rung .t { font-weight: 600; font-size: .92rem; overflow-wrap: anywhere; }
+.rung .b { font-family: var(--font-mono); font-size: .82rem; color: var(--muted); }
+@media (max-width: 640px) { .ladder { grid-template-columns: repeat(2, 1fr); } }
+
+footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+footer p { max-width: none; }
+@media (prefers-reduced-motion: no-preference) { .perk { animation: in .25s ease both; } @keyframes in { from { transform: translateY(4px); } to { transform: none; } } }
+
+header.hero { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 28px; }
+.hero img { width: 128px; height: 128px; image-rendering: pixelated; }
+.hero > div { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+a.card { color: var(--fg); text-decoration: none; border-top: 3px solid var(--accent); }
+a.card:hover, a.card:focus-visible { border-color: var(--accent); }
+.card p { color: var(--muted); }
+.card p.text { color: var(--fg); white-space: pre-line; }
+.card pre { margin: 0; font: .9rem/1.4 var(--font-mono); background: var(--chip); border-radius: 4px; padding: 10px; overflow-x: auto; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--chip); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 8px 22px; max-width: 980px; margin: 0 auto; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.bar a { color: var(--muted); text-decoration: none; font: 600 1rem/1.4 var(--font-body); }
+.bar a:hover, .bar a[aria-current] { color: var(--accent); }
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Seiten"><a href="index.html" aria-current=page>Start</a><a href="server-uebersicht.html">Server-Übersicht</a><a href="emberforge-ueberblick.html">Emberforge</a><a href="handbuch.html">Handbuch</a></nav>
+<div class="wrap">
+<header class="hero"><img alt="Server-Logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFjElEQVR42uVbPWhbVxQ+MrIM4Q2KRGxoZA+hQ3CLKEZT6ODBdApphtKhkzGFehABg4cOxU5EhgyGgNHggkk1dTAd1KBCCBk0mECNEMakwYMxwX4xSEbyGx4BPxu/DtKV77u6/+89SbHPcn3fzz3nfOc75/48GeCaS4S8kDAM9yo73LTtCBOAhGG4lbVvr3TEM/ObHhCGrnsKXHsAorybU7+89Y9w5ML3GBeuvzhVf7+nBwAuRmwYbOdMqf/p7BQ2SmXfAPx4fxpuDI8o68f7vgEgB5PpD7VLzdZWRdv5V/+81NYfSA0wYsNK7cnJa08/KFG1g2y1AbCdMw+dRP2bN7+Tpp+KyOqn9X0zAA2q0i+MXwQKABpPxx5tAFSRDiPyYdszJEN/HeTDEJ6+k5PXWvZEZemP2sPnt2B84bjrOt6S9EeVPCgG0Fq89pCtNgA05+GnAhzCLBcEgFMAAHiRas3hfuVFim6PbBsYA8YXjoXOk4hfuEOe+/mxFjhzJsCDdBwAACYn4vCs9KGz2KE9L2KArD2+1wHjC8dK8y5+HXcGyeREHN4fWAAAkB87FVbvvqwDdFrW+yznac/TAPNrT+grQbIA4vM3Kcj5yYk4Ux8uNIYMHAM6Bw+ZWJfxNCFZgMbBn8fHOnx+K1AGdBXBd9tH3BzO1ka0kJZxHjEmW6M///2vKc8sxLKDtJP0qWcHIiQLyOu0FOCN8fczE+DPS+dpwmJaYADwFLDu8d6hsYD3PM/5UI/EVJHVTQE/omOjEIB41FW+z6K+zCwgGofUp2OfEgDWeYSLNO0+zwmyL8sC9B6pD/VZ0RfZp80AdB21OvTjOc9iEdKD66fpJp/zxQA0GG7U06QjhbBKCsimDq6X1E+OIbIvGkQNkAFhzmz/YTqday93LE+bLl7e28mAlF7WgknW/qiqc5lMDCoVh2kEy/lG840SO5KJGdh5yE6DbG1EqFcmOFFZ+tPkadKB3xrsInd7ZhQ+vqm3Ogercp5vVj1dzxicyNKib51H9GtAddcSviyTY+miA43tB8r1oZFPeVKCBr5M+lrnEajuWuoMmLrbnpv3mtQKjdIAP+AgcxyKrYsfH7/SLpTJrCn3oEkDxIFH04lLX0QANG07Mru27xbm73AjShPeJ7C05rFYUJ/VCm0AZtf2u34fIP1pbM5socwyivf5a3FpRct4P5/UZIULwGq52RWNXhjVS2ECMLu274k26fj7/94NvHOVfzfVAcDrADrS1qXwIAkt/4UpUJi/A9VdC1Zyi1cGCOWlMAB0VmTpKwiEEICpu3FY3wX4OW7DzsMY3J4ZhWR2kVntdWvDwYd9rffqtSOom3tcFvtmAG2VBgBdS1TEEL9gqDqN7MFtWrcM7gKIC4DMgoiXKiRLggIDdxzXpVsApc4DOmlgGV3KeMob+ZQnMkEKa5eIRDb6whQgNxFP/voEyz/cGJgCRgvAumVQbVfeDTZtO4KvBHEQZFmAmLCSW4TJr74OhP686JO2odUsi/7CFJAFYRBEx3mpGvA5gKDrvHQRZIEgSoNk1oRk1oSNUtn3LDA69gVslMqQLjqQLjrc1JN1HoDy/wI8SRiG+2g64bmGiiKaf9FByZx5uYMs/FEIbCG09CTX2ec38qmu6Ks4r70Q4s0M6GRoo1SWclxVcstLnfGT7c0aGRQVUT7Up7EAPztQibrfpTDOBjxdQwWABsJquantuN+9AAmEKgBaKdAqiuABYWur0rdDktzyEtRrR71JARoTVstNGE192ffpsG7u9YYBJBM+5/MA3z+RUUV80CQw4wfh/w11ghFK9BAYovn57bYF974Rb1vRFBsG20KlrywQPKfDTrOe5K8KEGFGu28AyADRa8f7KgnDcBOG4T6+P+Giv+E6yiA4/j87Vz6wpt7+wQAAAABJRU5ErkJggg=="><div>
+<div class="eyebrow">Minecraft 26.3 · Freundes-Server</div><h1>Hephaistos&#x27; Journey</h1><p>Unser Minecraft-Server mit eigener Schmiedekunst, Skills, Rucksäcken und stärkeren Monstern.</p></div></header>
+
+<section><h2>Alles zum Nachlesen</h2><div class="cards">
+<a class="card" href="server-uebersicht.html"><h3>Server-Übersicht</h3><p>Was der Server bietet, was du selbst einschaltest, Sprach-Chat und alle Datapacks mit Status.</p></a>
+<a class="card" href="emberforge-ueberblick.html"><h3>Emberforge</h3><p>Schmieden im Detail: Ablauf, Qualität, alle Boni je Gegenstand, Sets und Titel.</p></a>
+<a class="card" href="handbuch.html"><h3>Handbuch</h3><p>Die Kurzanleitung aus dem Spiel, mit allen wichtigen Befehlen.</p></a>
+</div></section>
+<section><h2>In drei Schritten dabei</h2><ol class="steps">
+<li><h3>Whitelist</h3><p>Gib dem Admin deinen Minecraft-Namen. Die Serveradresse bekommst du im Discord.</p></li>
+<li><h3>Pakete annehmen</h3><p>Minecraft Java 26.3 starten, beitreten und die Ressourcenpakete mit Ja annehmen. Mods brauchst du nicht.</p></li>
+<li><h3>Loslegen</h3><p>Das Handbuch liegt im Inventar. <code>/chestsort</code> schaltet das Sortieren ein, der Sprach-Chat ist freiwillig.</p></li>
+</ol></section>
+
+<footer><p>Kein offizielles Minecraft-Produkt, nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.</p></footer>
+</div>
+</body>
+</html>
