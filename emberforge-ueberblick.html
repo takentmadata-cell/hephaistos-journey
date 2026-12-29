@@ -156,7 +156,7 @@ footer p { max-width: none; }
   <div class="facts">
     <div class="fact"><b>4 × 14</b><span>Metalle × Gegenstandsarten</span></div>
     <div class="fact"><b>6</b><span>Qualitätsstufen</span></div>
-    <div class="fact"><b>33</b><span>Spezial-Boni</span></div>
+    <div class="fact"><b>34</b><span>Spezial-Boni</span></div>
     <div class="fact"><b>5</b><span>Schmiede-Titel</span></div>
     <div class="fact"><b>0–100</b><span>Level im Skill Schmiedekunst</span></div>
   </div>
@@ -366,6 +366,7 @@ footer p { max-width: none; }
     REACH:      { n: "Langer Arm", d: "Mehr Reichweite beim Abbauen (Vanilla: 4,5 Blöcke).", b: "+0,5 Blöcke", l: "+0,6 Blöcke" },
     COLLECTOR:  { n: "Sammler", d: "Abgebautes landet direkt im Inventar.", b: "", l: "" },
     BROAD_STROKE:{ n: "Breitschlag", d: "Pfad bzw. Ackerboden 3×3 auf einmal. Kostet 1 Haltbarkeit pro zusätzlichem Block.", b: "", l: "" },
+    SCYTHE_SWING:{ n: "Sensenschwung", d: "Erntet reife Feldpflanzen 3×3 auf einmal (Weizen, Karotten, Kartoffeln, Rote Bete, Netherwarzen). Unreife bleiben stehen, Schleichen erntet nur eine. Kostet 1 Haltbarkeit pro zusätzlicher Pflanze.", b: "", l: "" },
     HEAVY_BLOW: { n: "Wuchtschlag", d: "Chance auf deutlich mehr Schaden. Nicht bei der Axt, die hat schon mcMMO-Kritische Treffer.", b: "10 % für +50 %", l: "12 % für +60 %" },
     BALANCED:   { n: "Ausbalanciert", d: "Schneller zuschlagen.", b: "+10 % Angriffstempo", l: "+12 %" },
     PARRY:      { n: "Parade", d: "Chance, Nahkampfschaden zu halbieren (Waffe in der Haupthand).", b: "10 %", l: "12 %" },
@@ -401,7 +402,7 @@ footer p { max-width: none; }
     { id: "PICKAXE", n: "Spitzhacke", g: "Werkzeuge", p: ["HARDENED", "ORE_SENSE", "WORK_FRENZY", "REACH", "COLLECTOR"] },
     { id: "AXE", n: "Axt", g: "Werkzeuge", p: TOOLS.concat(WEAP), note: "Werkzeug und Waffe zugleich" },
     { id: "SHOVEL", n: "Schaufel", g: "Werkzeuge", p: TOOLS.concat(["BROAD_STROKE"]) },
-    { id: "HOE", n: "Hacke", g: "Werkzeuge", p: TOOLS.concat(["BROAD_STROKE"]) },
+    { id: "HOE", n: "Hacke", g: "Werkzeuge", p: TOOLS.concat(["BROAD_STROKE", "SCYTHE_SWING"]) },
     { id: "SHEARS", n: "Schere", g: "Werkzeuge", p: ["HARDENED", "COLLECTOR", "RICH_FLEECE", "WIDE_CUT"], note: "Diamant hält 50 % länger, Gold schneidet schneller (+2)" },
     { id: "SWORD", n: "Schwert", g: "Waffen", p: ["HEAVY_BLOW"].concat(WEAP, ["SWORD_REACH"]) },
     { id: "SPEAR", n: "Speer", g: "Waffen", p: ["HEAVY_BLOW"].concat(WEAP) },
@@ -415,7 +416,7 @@ footer p { max-width: none; }
   ];
   // Matrix-Zeilen in Gruppen, damit gleichnamige Boni (Langer Arm) unterscheidbar bleiben
   const ROWS = [
-    ["Werkzeug-Boni", ["HARDENED", "ORE_SENSE", "WORK_FRENZY", "REACH", "COLLECTOR", "BROAD_STROKE"]],
+    ["Werkzeug-Boni", ["HARDENED", "ORE_SENSE", "WORK_FRENZY", "REACH", "COLLECTOR", "BROAD_STROKE", "SCYTHE_SWING"]],
     ["Waffen-Boni", ["HEAVY_BLOW", "BALANCED", "PARRY", "LIFESTEAL", "WEAKEN", "BATTLE_SPIRIT", "SWORD_REACH"]],
     ["Rüstungs-Boni", ["REINFORCED", "LIGHTWEIGHT", "HEAT_FORGED", "STEADFAST", "ENDURANCE", "SPRING", "SWIFT_SOLES", "SURE_STEP"]],
     ["Pfeil-Boni", ["BARBED", "ARMOR_PIERCER"]],
